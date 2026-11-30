@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delimitation Commission</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 5px;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  color: #111111;
+}
+.diagram {
+  max-width: 900px;
+  margin: auto;
+  border: 1px solid #cccccc;
+  border-radius: 18px;
+  padding: 16px;
+}
+.panel {
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 10px 0 8px;
+}
+p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #666666;
+  margin: 5px 0;
+}
+.main-icon {
+  font-size: 30px;
+}
+.icon {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.members {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.member {
+  padding: 12px 5px;
+  text-align: center;
+}
+.badge {
+  display: inline-block;
+  background: #d6f5e3;
+  color: #008535;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-top: 6px;
+}
+.arrow {
+  text-align: center;
+  color: #666666;
+  font-size: 20px;
+  padding: 10px;
+}
+.associates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.associates h2 {
+  margin-bottom: 16px;
+}
+.note {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 14px;
+}
+@media (max-width: 480px) {
+  .members, .associates {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="diagram">
+
+  <div class="panel">
+    <div class="main-icon">🏛︎</div>
+    <h3>Central Government</h3>
+    <p>Constitutes the Commission</p>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="panel">
+    <h2>Delimitation Commission</h2>
+
+    <div class="members">
+
+      <div class="member">
+        <div class="icon">⚖︎</div>
+        <h3>Chairperson</h3>
+        <p>Serving or former Supreme Court judge</p>
+        <span class="badge">Voting member</span>
+      </div>
+
+      <div class="member">
+        <div class="icon">☑</div>
+        <h3>Member 2</h3>
+        <p>CEC or nominated Election Commissioner</p>
+        <span class="badge">Voting member</span>
+      </div>
+
+      <div class="member">
+        <div class="icon">🏛︎</div>
+        <h3>Member 3</h3>
+        <p>State Election Commissioner</p>
+        <span class="badge">Voting member</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="arrow">
+    ↑
+    <p>Assistance and consultation</p>
+  </div>
+
+  <div class="associates">
+
+    <div class="panel">
+      <h2>5 MPs</h2>
+      <p>Nominated by Lok Sabha Speaker</p>
+    </div>
+
+    <div class="panel">
+      <h2>5 MLAs</h2>
+      <p>Nominated by Assembly Speaker</p>
+    </div>
+
+  </div>
+
+  <div class="note">
+    Associate members have no voting rights.
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delimitation Statistics</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  color: #111111;
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 16px;
+  padding: 17px 16px;
+  min-height: 112px;
+}
+
+.label {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.value {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #111111;
+}
+
+@media (max-width: 480px) {
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<div class="statistics">
+
+  <div class="card">
+    <div class="label">Proposed seat expansion</div>
+    <div class="value">50%</div>
+    <div class="description">
+      Lok Sabha and legislative assemblies
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Women's reservation</div>
+    <div class="value">33⅓%</div>
+    <div class="description">
+      Approximately one-third of seats
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Lok Sabha constitutional ceiling</div>
+    <div class="value">850</div>
+    <div class="description">
+      Up from 550 elected members
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Proposed representation freeze</div>
+    <div class="value">2051</div>
+    <div class="description">
+      Relative seat allocation among states
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

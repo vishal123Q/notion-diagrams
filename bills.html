@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Delimitation Legislative Framework</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  color: #111111;
+}
+
+.flowchart {
+  max-width: 768px;
+  margin: auto;
+  padding: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 16px 12px;
+  min-height: 74px;
+}
+
+.heading {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.description {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666666;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  font-size: 20px;
+  color: #666666;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.outcomes {
+  min-height: 104px;
+  gap: 5px;
+}
+
+@media (max-width: 480px) {
+
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .flowchart {
+    padding: 10px;
+  }
+
+  .heading {
+    font-size: 15px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="flowchart">
+
+  <div class="panel">
+
+    <div class="heading">
+      Constitution (132nd Amendment) Bill
+    </div>
+
+    <div class="description">
+      Creates constitutional authority for the new framework
+    </div>
+
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="two-columns">
+
+    <div class="panel">
+
+      <div class="heading">
+        Delimitation (Second) Bill
+      </div>
+
+      <div class="description">
+        Creates the Commission and procedural machinery
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="heading">
+        UT Laws Amendment Second Bill
+      </div>
+
+      <div class="description">
+        Aligns laws governing Union Territory assemblies
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="panel">
+
+    <div class="heading">
+      Delimitation Commission
+    </div>
+
+    <div class="description">
+      Seat allocation, boundaries and reservation
+    </div>
+
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="panel outcomes">
+
+    <div class="heading">
+      Expanded Lok Sabha and assemblies
+    </div>
+
+    <div class="heading">
+      Women's reservation
+    </div>
+
+    <div class="heading">
+      New electoral constituencies
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lok Sabha Voting Result</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  color: #111111;
+}
+
+.vote-card {
+  max-width: 768px;
+  margin: auto;
+  padding: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.vote-counts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 3px 0 16px;
+}
+
+.vote-number {
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.ayes-number {
+  color: #08783e;
+}
+
+.noes-number {
+  color: #ef4444;
+}
+
+.vote-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 8px;
+}
+
+.vote-bar {
+  display: flex;
+  width: 100%;
+  height: 28px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e5e5e5;
+}
+
+.ayes-bar {
+  background: #16a34a;
+  height: 100%;
+}
+
+.noes-bar {
+  background: #dc2626;
+  height: 100%;
+}
+
+.margin {
+  font-size: 14px;
+  color: #666666;
+  margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="vote-card">
+
+  <div class="vote-counts">
+    <span class="vote-number ayes-number" id="ayes"></span>
+    <span class="vote-number noes-number" id="noes"></span>
+  </div>
+
+  <div class="vote-labels">
+    <span id="ayes-label"></span>
+    <span id="noes-label"></span>
+  </div>
+
+  <div class="vote-bar"
+       role="img"
+       id="vote-bar">
+
+    <div class="ayes-bar" id="ayes-bar"></div>
+    <div class="noes-bar" id="noes-bar"></div>
+
+  </div>
+
+  <div class="margin" id="margin"></div>
+
+</div>
+
+<script>
+
+// Change vote counts here
+
+const ayes = 363;
+const noes = 166;
+
+// Automatic calculations
+
+const total = ayes + noes;
+
+const ayesPercent = total
+  ? (ayes / total * 100)
+  : 0;
+
+const noesPercent = total
+  ? (noes / total * 100)
+  : 0;
+
+const margin = Math.abs(ayes - noes);
+
+// Display vote counts
+
+document.getElementById("ayes").textContent = ayes;
+document.getElementById("noes").textContent = noes;
+
+// Display percentages
+
+document.getElementById("ayes-label").textContent =
+  "AYES — " + ayesPercent.toFixed(2) + "%";
+
+document.getElementById("noes-label").textContent =
+  "NOES — " + noesPercent.toFixed(2) + "%";
+
+// Set proportional bar widths
+
+document.getElementById("ayes-bar").style.width =
+  ayesPercent + "%";
+
+document.getElementById("noes-bar").style.width =
+  noesPercent + "%";
+
+document.getElementById("vote-bar")
+  .setAttribute("aria-label",
+    `${ayes} ayes and ${noes} noes`);
+
+// Display winning margin
+
+document.getElementById("margin").textContent =
+  "Winning margin: " + margin + " votes";
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajya Sabha Voting Result</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 14px 9px; background: #fff; font-family: Arial, sans-serif; }
+.vote-card { max-width: 768px; border: 1px solid #d4d4d4; border-radius: 16px; padding: 20px 16px 16px; }
+.vote-header { display: flex; justify-content: space-between; gap: 12px; }
+.noes { text-align: right; }
+.number { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.ayes .number { color: #087c40; }
+.noes .number { color: #e53935; }
+.label { font-size: 14px; color: #666; margin-top: 5px; }
+.vote-bar { display: flex; height: 24px; border-radius: 6px; overflow: hidden; margin: 12px 0; }
+.green { background: #16a34a; }
+.red { background: #dc2626; }
+.margin { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<section class="vote-card" aria-label="Rajya Sabha voting result, 3 December 2026">
+<div class="vote-header">
+<div class="ayes"><div class="number" id="ayes"></div><div class="label" id="ayes-label"></div></div>
+<div class="noes"><div class="number" id="noes"></div><div class="label" id="noes-label"></div></div>
+</div>
+<div class="vote-bar" id="bar" role="img"><div class="green" id="green"></div><div class="red" id="red"></div></div>
+<div class="margin" id="margin"></div>
+</section>
+<script>
+const ayes = 177, noes = 65;
+const total = ayes + noes;
+const a = (ayes / total * 100).toFixed(2);
+const n = (noes / total * 100).toFixed(2);
+const el = id => document.getElementById(id);
+el('ayes').textContent = ayes;
+el('noes').textContent = noes;
+el('ayes-label').textContent = `AYES — ${a}%`;
+el('noes-label').textContent = `NOES — ${n}%`;
+el('green').style.width = `${a}%`;
+el('red').style.width = `${n}%`;
+el('bar').setAttribute('aria-label', `${a}% in favour, ${n}% against`);
+el('margin').textContent = `Winning margin: ${Math.abs(ayes - noes)} votes`;
+</script>
+</body>
+</html>

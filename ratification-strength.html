@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>State Ratification Strength</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  color: #111111;
+}
+
+.chart-card {
+  max-width: 768px;
+  margin: auto;
+  padding: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.progress-item {
+  margin: 5px 0 17px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.progress-label strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: #e5e5e5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.bjp {
+  background: #ed911c;
+}
+
+.ally {
+  background: #d9b34e;
+}
+
+.non-nda {
+  background: #8494a8;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #cccccc;
+  margin: 20px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 20px;
+}
+
+.state-chart {
+  position: relative;
+  padding: 45px 0 40px;
+  margin: 0 12px;
+}
+
+.state-blocks {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+
+.state-block {
+  height: 51px;
+  border-radius: 4px;
+}
+
+.threshold-line {
+  position: absolute;
+  top: 33px;
+  height: 78px;
+  border-left: 3px dashed #111111;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.threshold-label {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 23px;
+  white-space: nowrap;
+}
+
+.axis-label {
+  position: absolute;
+  bottom: 0;
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.axis-start {
+  left: 0;
+}
+
+.axis-end {
+  right: 0;
+}
+
+.axis-nda {
+  transform: translateX(-50%);
+}
+
+@media (max-width: 480px) {
+
+  .chart-card {
+    padding: 12px;
+  }
+
+  .state-chart {
+    margin: 0 3px;
+  }
+
+  .state-blocks {
+    gap: 3px;
+  }
+
+  .state-block {
+    height: 40px;
+  }
+
+  .threshold-line {
+    height: 66px;
+  }
+
+  .threshold-label {
+    font-size: 17px;
+  }
+
+  .axis-label {
+    font-size: 17px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="chart-card">
+
+  <div class="progress-item">
+    <div class="progress-label">
+      <span>BJP-led states</span>
+      <strong id="bjp-count"></strong>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill bjp"
+           id="bjp-bar"></div>
+    </div>
+  </div>
+
+  <div class="progress-item">
+    <div class="progress-label">
+      <span>NDA ally-led states</span>
+      <strong id="ally-count"></strong>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill ally"
+           id="ally-bar"></div>
+    </div>
+  </div>
+
+  <div class="progress-item">
+    <div class="progress-label">
+      <span>Non-NDA states</span>
+      <strong id="non-nda-count"></strong>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill non-nda"
+           id="non-nda-bar"></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="subtitle">
+    Combined NDA strength and constitutional threshold
+  </div>
+
+  <div class="state-chart">
+
+    <div class="threshold-label"
+         id="threshold-label"></div>
+
+    <div class="threshold-line"
+         id="threshold-line"></div>
+
+    <div class="state-blocks"
+         id="state-blocks"></div>
+
+    <div class="axis-label axis-start">0</div>
+
+    <div class="axis-label axis-nda"
+         id="nda-label"></div>
+
+    <div class="axis-label axis-end"
+         id="total-label"></div>
+
+  </div>
+
+</div>
+
+<script>
+
+// UPDATE STATE COUNTS HERE
+
+const bjp = 16;
+const allies = 4;
+const nonNda = 8;
+
+// AUTOMATIC CALCULATIONS
+
+const total = bjp + allies + nonNda;
+const nda = bjp + allies;
+const required = Math.ceil(total / 2);
+
+// DISPLAY STATE COUNTS
+
+document.getElementById("bjp-count")
+  .textContent = bjp;
+
+document.getElementById("ally-count")
+  .textContent = allies;
+
+document.getElementById("non-nda-count")
+  .textContent = nonNda;
+
+// SET PROGRESS BAR WIDTHS
+
+document.getElementById("bjp-bar")
+  .style.width = (bjp / total * 100) + "%";
+
+document.getElementById("ally-bar")
+  .style.width = (allies / total * 100) + "%";
+
+document.getElementById("non-nda-bar")
+  .style.width = (nonNda / total * 100) + "%";
+
+// CREATE INDIVIDUAL STATE BLOCKS
+
+const blocks = document.getElementById("state-blocks");
+
+blocks.style.gridTemplateColumns =
+  `repeat(${total}, minmax(0, 1fr))`;
+
+for (let i = 0; i < total; i++) {
+
+  const block = document.createElement("div");
+
+  block.classList.add("state-block");
+
+  if (i < bjp) {
+    block.classList.add("bjp");
+    block.title = "BJP-led state";
+  }
+
+  else if (i < nda) {
+    block.classList.add("ally");
+    block.title = "NDA ally-led state";
+  }
+
+  else {
+    block.classList.add("non-nda");
+    block.title = "Non-NDA state";
+  }
+
+  blocks.appendChild(block);
+
+}
+
+// CONSTITUTIONAL THRESHOLD
+
+const thresholdPosition = required / total * 100;
+
+document.getElementById("threshold-line")
+  .style.left = thresholdPosition + "%";
+
+const thresholdLabel =
+  document.getElementById("threshold-label");
+
+thresholdLabel.style.left =
+  thresholdPosition + "%";
+
+thresholdLabel.textContent =
+  required + " required";
+
+// AXIS LABELS
+
+const ndaLabel = document.getElementById("nda-label");
+
+ndaLabel.style.left =
+  (nda / total * 100) + "%";
+
+ndaLabel.textContent = nda + " NDA";
+
+document.getElementById("total-label")
+  .textContent = total;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>State Ratification Statistics</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  color: #111111;
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+  max-width: 768px;
+  margin: auto;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 16px;
+  padding: 16px;
+  min-height: 88px;
+}
+
+.label {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.value {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.bjp {
+  color: #d99000;
+}
+
+.nda {
+  color: #111111;
+}
+
+.required {
+  color: #111111;
+}
+
+.surplus {
+  color: #14532d;
+}
+
+@media (max-width: 420px) {
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="statistics">
+
+  <div class="card">
+    <div class="label">BJP-led states</div>
+    <div class="value bjp">16</div>
+  </div>
+
+  <div class="card">
+    <div class="label">NDA ally-led states</div>
+    <div class="value nda">4</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Required ratifications</div>
+    <div class="value required">14</div>
+  </div>
+
+  <div class="card">
+    <div class="label">NDA numerical surplus</div>
+    <div class="value surplus">+6</div>
+  </div>
+
+</div>
+
+</body>
+</html>
